@@ -51,7 +51,8 @@
 <p>PollenPath stores the following on your device using Apple's SwiftData framework:</p>
 <ul>
     <li>Your display name (optional) and allergen preferences</li>
-    <li>Daily pollen, air quality, and weather records for your area, kept for up to 365 days (see Section 7.1)</li>
+    <li>Today's pollen readings for your area, kept for up to 365 days, and the current air quality and weather readings, kept for a few hours at most (see Section 7.1)</li>
+    <li>Each day's Allergen Load: a score from 0 to 100 for how hard that day's conditions were likely to be on you, worked out on your iPhone from that day's conditions and your allergen settings. It holds no location and none of our providers' readings, and it is kept until you delete your history (Section 7.2)</li>
     <li>Generated insights and trend analysis results</li>
     <li>Alert preferences and notification settings</li>
     <li>Subscription status</li>
@@ -75,7 +76,7 @@
     </tbody>
 </table>
 
-<p>All machine learning analysis (trend detection, correlation analysis, trigger identification) runs <strong>entirely on your device</strong> using Apple's Core ML framework and, where available, Apple Intelligence's on-device model. No health or personal data is sent to cloud-based AI services.</p>
+<p>All analysis (trend detection, correlation analysis, trigger identification) runs <strong>entirely on your device</strong>. Where available, Apple Intelligence's on-device model writes the summary. No health or personal data is sent to cloud-based AI services.</p>
 
 <h2 id="3-third-party-services">3. Third-Party Services</h2>
 
@@ -155,15 +156,17 @@
 
 <h3>7.1 Automatic Expiry</h3>
 <ul>
-    <li>Daily pollen, air quality, and weather records are deleted after 365 days.</li>
-    <li>The full air quality reading is deleted after 1 hour. The daily values stay in the record.</li>
+    <li>Today's pollen readings are deleted after 365 days.</li>
     <li>Pollen forecasts for other days are deleted after 24 hours.</li>
+    <li>Air quality readings are deleted after 1 hour.</li>
+    <li>Weather readings are deleted after 6 hours at most.</li>
+    <li>Each day's Allergen Load is kept until you delete your history (Section 7.2).</li>
 </ul>
 
 <h3>7.2 Deleting Your Data</h3>
 <ul>
     <li><strong>Health data:</strong> Manage via iOS Settings &gt; Health &gt; Data Access &amp; Devices &gt; PollenPath. You can revoke access or delete specific records.</li>
-    <li><strong>Your history:</strong> PollenPath Settings &gt; Delete All History removes the symptoms PollenPath wrote to Apple Health, your custom symptoms and your check-ins, on this device and in iCloud. Pollen, air quality, and weather records are deleted on the schedule in Section 7.1.</li>
+    <li><strong>Your history:</strong> PollenPath Settings &gt; Delete All History removes the symptoms PollenPath wrote to Apple Health, your custom symptoms, your check-ins and each day's Allergen Load, on this device and in iCloud. Pollen, air quality, and weather readings are deleted on the schedule in Section 7.1.</li>
     <li><strong>Reinstallation:</strong> Deleting the app removes all local data. iCloud data can be removed via iOS Settings &gt; [Your Name] &gt; iCloud &gt; Manage Storage.</li>
     <li><strong>Subscriptions:</strong> Manage or cancel via the App Store. Apple handles all subscription billing data.</li>
 </ul>
